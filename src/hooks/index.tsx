@@ -1,2 +1,1 @@
-export * from "./UseQueryParams";
-export * from "./useTable";
+export * from "./useQueryParams";
