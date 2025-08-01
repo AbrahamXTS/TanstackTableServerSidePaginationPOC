@@ -5,7 +5,7 @@ interface Props<T> {
   table: Table<T>;
 }
 
-export function PaginationControls<T>({ table }: Props<T>) {
+export function ClientPaginationControls<T>({ table }: Props<T>) {
   return (
     <HStack gap={3} justifyContent="space-between" py={4}>
       <HStack>

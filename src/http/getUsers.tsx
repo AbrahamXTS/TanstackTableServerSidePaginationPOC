@@ -1,9 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 
+import type { GetUsersRequest } from "./requests";
 import type { GetUsersResponse } from "./responses";
 
-export const useGetUsers = (pageNumber: number = 1, pageSize: number = 10) => {
+export const useGetUsers = ({ pageNumber, pageSize }: GetUsersRequest) => {
   return useQuery({
     queryKey: ["users", pageNumber, pageSize],
     queryFn: async () => {
@@ -19,6 +20,5 @@ export const useGetUsers = (pageNumber: number = 1, pageSize: number = 10) => {
 
       return data;
     },
-    select: (getUsersResponse) => getUsersResponse.content,
   });
 };

@@ -1,9 +1,9 @@
 import { Spinner } from "@chakra-ui/react";
 import type { ColumnDef } from "@tanstack/react-table";
 
-import { Table, useTable } from "./components/Table";
-import { useGetUsers } from "./http";
+import { ServerPaginationControls, Table, useTable } from "./components/Table";
 import type { User } from "./http/responses";
+import { useGetUsers } from "./hooks";
 
 const UserTableColumns: ColumnDef<User>[] = [
   {
@@ -21,9 +21,35 @@ const UserTableColumns: ColumnDef<User>[] = [
 ];
 
 export const ServerSidePaginationPOC = () => {
-  const { data, isPending } = useGetUsers();
+  const { isGettingUsers, pagination, users } = useGetUsers();
 
-  const table = useTable({ data: data ?? [], columns: UserTableColumns });
+  const table = useTable({
+    data: users,
+    columns: UserTableColumns,
+    externalPagination: {
+      pageIndex: pagination.pageNumber,
+      pageSize: pagination.pageSize,
+      totalElements: pagination.totalElements,
+    },
+  });
 
-  return <>{isPending ? <Spinner /> : <Table table={table} />}</>;
+  return (
+    <>
+      {isGettingUsers ? (
+        <Spinner />
+      ) : (
+        <>
+          <Table table={table} />
+
+          <ServerPaginationControls
+            getNextPage={pagination.getNextPage}
+            getPreviousPage={pagination.getPreviousPage}
+            pageSize={pagination.pageSize}
+            setPageSize={pagination.setPageSize}
+            table={table}
+          />
+        </>
+      )}
+    </>
+  );
 };
