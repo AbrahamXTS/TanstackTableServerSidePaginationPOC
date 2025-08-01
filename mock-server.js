@@ -27,10 +27,12 @@ app.get("/api/users", (req, res) => {
   const endIndex = Math.min(startIndex + pageSize, totalElements);
 
   const users = Array.from({ length: endIndex - startIndex }, (_, i) => {
+    const id = startIndex + i + 1;
+
     return {
-      id: startIndex + i + 1,
+      id: id,
       firstName: `User ${id}`,
-      lastName: `Last ${id}`,
+      lastName: `Lastname ${id}`,
     };
   });
 
